@@ -15,12 +15,20 @@ cd terminal-reader
 
 1. Open `chrome://extensions` in Chrome.
 2. Enable **Developer mode**.
-3. Choose **Load unpacked** and select this project directory.
+3. Choose **Load unpacked** and select the cloned `terminal-reader/` directory (the folder containing `manifest.json`). You can also drag that folder onto the Extensions page when supported by your browser.
 4. Pin **Terminal Reader** from Chrome's Extensions menu.
 5. Open a web article and click the extension, or press **Alt+Shift+R**.
 
-There is no build step. All runtime code is bundled. To update after a checkout,
-click **Reload** on the extension card. Keyboard conflicts can be changed at
+There is no build step. All runtime code is bundled. For updates, keep the same directory and run:
+
+```sh
+git pull --ff-only
+```
+
+Then open `chrome://extensions` and click **Reload** on the Terminal Reader card.
+Do not remove and reinstall the extension or move the folder; the same path preserves its identity and saved appearance. Open a new reading tab after updating.
+You can also download and extract the tested ZIP from [GitHub Releases](https://github.com/tbols2721/terminal-reader/releases); use the clone for future pull-and-reload updates.
+Keyboard conflicts can be changed at
 `chrome://extensions/shortcuts`.
 
 ## Reading and keyboard controls
@@ -72,6 +80,12 @@ forms, embeds, styles, and images are excluded. External links request a page on
 when followed. Extraction does not bypass logins or paywalls. Some dynamic pages
 do not extract well; selecting text is the fallback. Chrome internal pages, PDF
 viewer pages, the Chrome Web Store, and other protected pages cannot be extracted.
+
+## Releases
+
+The main-branch pipeline tests the extension and the packaged ZIP, then publishes
+a new immutable GitHub release when the manifest/package version changes.
+Pull requests only test. No build or Node installation is required to use the extension.
 
 ## Development
 
