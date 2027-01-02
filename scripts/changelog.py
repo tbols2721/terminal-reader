@@ -78,7 +78,7 @@ def markdown(doc):
     lines=['# Terminal Reader changelog','','Generated from `changelog.json`. Dates are UTC source notes or verified historical release dates. The newest source entry is not a claim of publication.','']
     for row in doc['releases']:
         lines.extend([f"## {row['version']} · {row['date']}",'',bullets(row['changes']),''])
-    return ('\n'.join(lines)+'\n').encode()
+    return ('\n'.join(lines).rstrip('\n')+'\n').encode()
 
 def page(doc):
     enc=html.escape

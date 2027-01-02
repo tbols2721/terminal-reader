@@ -11,4 +11,3 @@ Generated from `changelog.json`. Dates are UTC source notes or verified historic
 
 - First published ZIP release of Terminal Reader with local article extraction, selectable text, Vim-style keyboard reading controls, search and appearance settings.
 - Load the repository root once and keep its path. Pull updates and reload the existing Chrome extension without rebuilding or reinstalling.
-
