@@ -26,7 +26,7 @@ git pull --ff-only
 ```
 
 Then open `chrome://extensions` and click **Reload** on the Terminal Reader card.
-Do not remove and reinstall the extension or move the folder; the same path preserves its identity and saved appearance. Open a new reading tab after updating.
+Do not remove and reinstall the extension or move the folder; the same path preserves its identity and saved appearance. Open a new reading tab after updating. Select **What's new** in the reader toolbar to read installed release history offline in a separate tab. See [CHANGELOG.md](CHANGELOG.md) for the repository history.
 You can also download and extract the tested ZIP from [GitHub Releases](https://github.com/tbols2721/terminal-reader/releases); use the clone for future pull-and-reload updates.
 Keyboard conflicts can be changed at
 `chrome://extensions/shortcuts`.

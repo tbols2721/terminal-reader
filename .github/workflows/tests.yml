@@ -17,10 +17,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version: '22'
           cache: npm
+      - name: Test canonical history and release guards
+        run: |
+          python3 -B tests/changelog_test.py
+          python3 -B tests/release_test.py
       - run: npm ci --ignore-scripts
       - name: Audit all locked dependencies, including vendored libraries
         run: npm audit --audit-level=high --registry=https://registry.npmjs.org
@@ -94,17 +99,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Verify the tested commit is still main
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
-          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" == "$GITHUB_SHA" ]]
+          local_sha="$(git rev-parse HEAD)"
+          actual_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          [[ "$local_sha" == "$GITHUB_SHA" && "$actual_sha" == "$GITHUB_SHA" ]]
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: terminal-reader-package
       - run: |
+          set -euo pipefail
+          [[ "$PACKAGE_SHA" =~ ^[0-9a-f]{64}$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ -f "terminal-reader-v$VERSION.zip" && ! -L "terminal-reader-v$VERSION.zip" ]]
           echo "$PACKAGE_SHA  terminal-reader-v$VERSION.zip" | sha256sum --check
           bash scripts/release.sh
         env:

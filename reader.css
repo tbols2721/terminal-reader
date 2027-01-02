@@ -78,3 +78,14 @@ dt { font-weight: bold; } dd { margin: 0; }
   body { color: black; background: white; }
   main { width: 100%; margin: 0; }
 }
+
+
+/* Read-only bundled release page. It has no script or user storage access. */
+.release-history main { width: min(42rem, calc(100% - 2rem)); margin: 2rem auto 4rem; line-height: 1.65; }
+.release-history h1 { overflow-wrap: anywhere; }
+.release-history section { border-block-start: 1px solid var(--foreground); margin-block: 1.2rem; padding-block: .7rem; overflow-wrap: anywhere; }
+.release-history section h2 { font-size: 1.25em; margin-block: .5rem; }
+.release-history section ul { padding-inline-start: 1.4rem; }
+.release-history li + li { margin-block-start: .7rem; }
+.release-history .history-brand { font-weight: bold; margin-block-end: .25rem; }
+#history { min-height: 44px; display: inline-flex; align-items: center; }

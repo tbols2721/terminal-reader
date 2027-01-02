@@ -79,6 +79,24 @@ test('unpacked extension: extraction, theme, Vim controls, and safe rendering', 
     assert.equal(await reader.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(0, 0, 0)');
     assert.match(await reader.locator('#article').evaluate((e) => getComputedStyle(e).fontFamily), /monospace/);
   });
+  await t.test("offline What's new preserves article and reader position", async () => {
+    const before = await reader.evaluate(() => ({url:location.href, text:document.querySelector('#article').innerText, scroll:scrollY}));
+    const requests=[];
+    const record = request => {if (/^https?:/.test(request.url())) requests.push(request.url());};
+    context.on('request',record);
+    await context.setOffline(true);
+    try {
+      const opened=context.waitForEvent('page');
+      await reader.locator('#history').click();
+      const notes=await opened;
+      await notes.waitForLoadState('domcontentloaded');
+      assert.equal(await notes.locator('h1').innerText(),"What's new");
+      assert.equal(await notes.locator('section').first().getAttribute('data-version'),manifest.version);
+      await notes.close();
+      assert.deepEqual(await reader.evaluate(() => ({url:location.href, text:document.querySelector('#article').innerText, scroll:scrollY})),before);
+      assert.deepEqual(requests,[]);
+    } finally { await context.setOffline(false);context.off('request',record); }
+  });
   await t.test('j/k, d/u, gg/G and help work', async () => {
     await reader.keyboard.press('j');
     assert.equal(await reader.evaluate(() => scrollY), 70);
