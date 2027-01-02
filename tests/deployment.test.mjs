@@ -29,6 +29,7 @@ test('clean repository and release ZIP load without a build; reload preserves id
       await writeFile(manifestPath, JSON.stringify(previous));
       const context = await chromium.launchPersistentContext(profile, {
         channel:'chromium', headless:true,
+        executablePath:process.env.CHROMIUM_EXECUTABLE || undefined,
         args:[`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
       });
       try {
@@ -56,6 +57,29 @@ test('clean repository and release ZIP load without a build; reload preserves id
         }
         assert.deepEqual(found, {id,version,settings:{size:23,font:'serif'}});
         await page.locator('#message').waitFor({state:'visible'});
+        const history = JSON.parse(await readFile(path.join(extension,'changelog.json')));
+        await context.setOffline(true);
+        const opened = context.waitForEvent('page');
+        await page.locator('#history').press('Enter');
+        const notes = await opened;
+        await notes.waitForLoadState('domcontentloaded');
+        assert.equal(notes.url(), `chrome-extension://${id}/changelog.html`);
+        assert.equal(await notes.locator('h1').innerText(), "What's new");
+        assert.equal(await notes.locator('section').count(), history.releases.length);
+        for (const row of history.releases) {
+          const section = notes.locator(`section[data-version="${row.version}"]`);
+          assert.equal(await section.locator('time').innerText(),row.date);
+          assert.deepEqual(await section.locator('li').allTextContents(),row.changes);
+        }
+        assert.equal(await notes.locator('script').count(),0);
+        await notes.setViewportSize({width:320,height:568});
+        await notes.locator('html').evaluate(e => { e.style.setProperty('--font-size','38px'); e.style.fontSize='200%'; });
+        assert.equal(await notes.locator('main').evaluate(e=>getComputedStyle(e).fontSize),'38px');
+        assert.ok(await notes.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await notes.close();
+        await context.setOffline(false);
+        assert.deepEqual(await page.evaluate(async () => (await chrome.storage.local.get('settings')).settings),found.settings);
+
       } finally { await context.close(); }
     });
   }

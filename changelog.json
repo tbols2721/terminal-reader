@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "version": "1.0.2",
+      "date": "2027-01-02",
+      "changes": [
+        "Open What's new in the reader toolbar to read current and earlier release notes offline without leaving your article.",
+        "GitHub release notes and repository history now use the same checked release history. The root extension still loads without a build."
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-31",
+      "changes": [
+        "First published ZIP release of Terminal Reader with local article extraction, selectable text, Vim-style keyboard reading controls, search and appearance settings.",
+        "Load the repository root once and keep its path. Pull updates and reload the existing Chrome extension without rebuilding or reinstalling."
+      ]
+    }
+  ]
+}
