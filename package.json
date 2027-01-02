@@ -8,7 +8,7 @@
   },
   "devDependencies": {
     "@mozilla/readability": "0.6.0",
-    "playwright": "1.58.2"
+    "playwright": "1.66.1"
   },
   "license": "MIT",
   "description": "A terminal-style Chrome reader with keyboard navigation and local article extraction"
