@@ -16,7 +16,7 @@ test('clean repository and release ZIP load without a build; reload preserves id
   t.after(() => rm(temp, {recursive:true, force:true}));
   const source = path.join(temp, 'checkout');
   const release = path.join(temp, 'release');
-  execFileSync('git', ['clone', '--quiet', '--local', root, source]);
+  execFileSync('git', ['clone', '--quiet', '--local', '--no-hardlinks', root, source]);
   execFileSync('unzip', ['-q', zip, '-d', release]);
   for (const [name, extension] of [['checkout', source], ['release archive', release]]) {
     await t.test(name, async () => {
